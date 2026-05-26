@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  --color-terminal-bg: #090b11;
+  --color-terminal-border: #1e293b;
+  --color-terminal-green: #10b981;
+  --color-terminal-text: #e2e8f0;
+}
+
+:root {
+  --bg-primary: #0b0d16;
+  --bg-image: radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.04) 0px, transparent 50%),
+              radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --card-bg: rgba(17, 22, 34, 0.75);
+  --card-border: rgba(255, 255, 255, 0.05);
+  --border-color: rgba(255, 255, 255, 0.05);
+  --grid-color: rgba(255, 255, 255, 0.015);
+  --header-bg: rgba(9, 11, 17, 0.95);
+  --panel-bg: rgba(15, 23, 42, 0.6);
+  --panel-inner-bg: rgba(30, 41, 59, 0.6);
+}
+
+.light {
+  --bg-primary: #f8fafc;
+  --bg-image: radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.04) 0px, transparent 50%),
+              radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.02) 0px, transparent 50%);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(0, 0, 0, 0.06);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --grid-color: rgba(0, 0, 0, 0.025);
+  --header-bg: rgba(255, 255, 255, 0.95);
+  --panel-bg: rgba(241, 245, 249, 0.8);
+  --panel-inner-bg: rgba(255, 255, 255, 0.9);
+}
+
+/* Glassmorphism style cards similar to premium coding interfaces */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 85, 247, 0.2);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 0 15px rgba(168, 85, 247, 0.05);
+}
+
+/* Glowing text shadows */
+.glow-text-green {
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+.glow-text-blue {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.glow-text-amber {
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+.glow-text-red {
+  text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image: var(--bg-image);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.bg-grid-pattern {
+  background-size: 30px 30px;
+  background-image: 
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+}
+
+/* Light Mode Overrides for Slate elements to ensure absolute readability and styling fidelity */
+.light .text-slate-100 { color: #0f172a !important; }
+.light .text-slate-200 { color: #1e293b !important; }
+.light .text-slate-300 { color: #334155 !important; }
+.light .text-slate-400 { color: #475569 !important; }
+.light .text-slate-500 { color: #64748b !important; }
+.light .text-slate-600 { color: #94a3b8 !important; }
+
+.light .bg-slate-950 { background-color: #f1f5f9 !important; }
+.light .bg-slate-900 { background-color: #e2e8f0 !important; }
+.light .bg-slate-950\/40 { background-color: rgba(241, 245, 249, 0.4) !important; }
+.light .bg-slate-950\/60 { background-color: rgba(241, 245, 249, 0.6) !important; }
+.light .bg-slate-950\/80 { background-color: rgba(241, 245, 249, 0.8) !important; }
+.light .bg-slate-900\/40 { background-color: rgba(226, 232, 240, 0.4) !important; }
+.light .bg-slate-900\/50 { background-color: rgba(226, 232, 240, 0.5) !important; }
+.light .bg-slate-900\/60 { background-color: rgba(226, 232, 240, 0.6) !important; }
+.light .bg-slate-900\/80 { background-color: rgba(226, 232, 240, 0.8) !important; }
+.light .bg-slate-900\/90 { background-color: rgba(226, 232, 240, 0.9) !important; }
+
+.light .bg-black\/60 { background-color: rgba(241, 245, 249, 0.8) !important; }
+.light .bg-black\/40 { background-color: rgba(241, 245, 249, 0.6) !important; }
+.light .bg-\[\#1e1e1e\] { background-color: #ffffff !important; }
+
+.light .text-white { color: #0f172a !important; }
+.light .border-white\/5 { border-color: rgba(0, 0, 0, 0.08) !important; }
+.light .border-white\/10 { border-color: rgba(0, 0, 0, 0.12) !important; }
+
+/* Readability enhancement for accents in light mode */
+.light .text-purple-400 { color: #6d28d9 !important; }
+.light .text-cyan-400 { color: #0e7490 !important; }
+.light .text-emerald-400 { color: #047857 !important; }
+.light .border-purple-500\/30 { border-color: rgba(109, 40, 217, 0.3) !important; }
+.light .border-purple-500\/35 { border-color: rgba(109, 40, 217, 0.35) !important; }
+.light .border-purple-500\/40 { border-color: rgba(109, 40, 217, 0.4) !important; }
+.light .bg-purple-950\/70 { background-color: rgba(109, 40, 217, 0.1) !important; }
+.light .bg-purple-500\/15 { background-color: rgba(109, 40, 217, 0.12) !important; }
+.light .bg-purple-500\/20 { background-color: rgba(109, 40, 217, 0.15) !important; }
+.light .bg-emerald-950\/40 { background-color: rgba(4, 120, 87, 0.1) !important; }
+.light .border-emerald-500\/25 { border-color: rgba(4, 120, 87, 0.25) !important; }
+.light .border-emerald-500\/30 { border-color: rgba(4, 120, 87, 0.3) !important; }
+.light .bg-emerald-950\/20 { background-color: rgba(4, 120, 87, 0.08) !important; }
+.light .bg-amber-950\/20 { background-color: rgba(180, 83, 9, 0.08) !important; }
+.light .border-amber-500\/20 { border-color: rgba(180, 83, 9, 0.2) !important; }
+.light .text-amber-400 { color: #b45309 !important; }
+.light .bg-red-950\/30 { background-color: rgba(185, 28, 28, 0.08) !important; }
+.light .border-red-500\/20 { border-color: rgba(185, 28, 28, 0.2) !important; }
+.light .text-red-400 { color: #b91c1c !important; }
