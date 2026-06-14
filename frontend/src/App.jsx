@@ -6,7 +6,7 @@ import Dashboard from './pages/Dashboard'
 import Analyzer from './pages/Analyzer'
 import Benchmark from './pages/Benchmark'
 
-const BACKEND_URL = 'http://localhost:8000'
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000'
 
 const PRESETS = {
   constant: {
