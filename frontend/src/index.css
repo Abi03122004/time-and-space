@@ -3,8 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Fira Code', monospace;
+  --font-sans: 'Calibri', 'Calibri Light', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
   --color-terminal-bg: #090b11;
   --color-terminal-border: #1e293b;
   --color-terminal-green: #10b981;
@@ -19,11 +19,57 @@
   --text-secondary: #94a3b8;
   --card-bg: rgba(17, 22, 34, 0.75);
   --card-border: rgba(255, 255, 255, 0.05);
-  --border-color: rgba(255, 255, 255, 0.05);
+  --border-color: rgba(255, 255, 255, 0.06);
   --grid-color: rgba(255, 255, 255, 0.015);
-  --header-bg: rgba(9, 11, 17, 0.95);
+  --header-bg: rgba(9, 11, 17, 0.97);
   --panel-bg: rgba(15, 23, 42, 0.6);
-  --panel-inner-bg: rgba(30, 41, 59, 0.6);
+  --panel-inner-bg: rgba(30, 41, 59, 0.5);
+}
+
+/* ─── Performance & Layout ─────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0; padding: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  /* NO transition on body — causes repaint lag on theme switch */
+  font-family: 'Calibri', 'Calibri Light', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+#root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* GPU-composite sticky header to prevent repaint on scroll */
+header {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Smooth scrollable regions */
+.scroll-region {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  will-change: scroll-position;
 }
 
 .light {
@@ -96,16 +142,7 @@
   background: var(--text-secondary);
 }
 
-body {
-  background-color: var(--bg-primary);
-  background-image: var(--bg-image);
-  color: var(--text-primary);
-  min-height: 100vh;
-  margin: 0;
-  overflow-x: hidden;
-  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
+/* body defined above — no duplicate */
 
 .bg-grid-pattern {
   background-size: 30px 30px;
